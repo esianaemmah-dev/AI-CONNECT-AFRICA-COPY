@@ -26,14 +26,17 @@ class HomeAtmosphereBackground extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        const ColoredBox(color: Colors.white),
+        DecoratedBox(decoration: AppColors.pageDecoration(context)),
         Positioned.fill(
-          child: Image.asset(
-            narrow ? mobileAssetPath : desktopAssetPath,
-            fit: BoxFit.cover,
-            alignment: narrow ? Alignment.center : Alignment.bottomCenter,
-            filterQuality: FilterQuality.high,
-            gaplessPlayback: true,
+          child: Opacity(
+            opacity: 0.72,
+            child: Image.asset(
+              narrow ? mobileAssetPath : desktopAssetPath,
+              fit: BoxFit.cover,
+              alignment: narrow ? Alignment.center : Alignment.bottomCenter,
+              filterQuality: FilterQuality.high,
+              gaplessPlayback: true,
+            ),
           ),
         ),
         child,

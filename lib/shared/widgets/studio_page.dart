@@ -120,35 +120,48 @@ class StudioHeaderIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ac = AppColors.of(context);
-    final button = Material(
-      color: ac.surface,
-      shape: CircleBorder(side: BorderSide(color: ac.border)),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        customBorder: const CircleBorder(),
-        onTap: onTap,
-        child: SizedBox(
-          width: 42,
-          height: 42,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Icon(icon, size: 21, color: ac.textPrimary),
-              if (badge)
-                Positioned(
-                  top: 10,
-                  right: 11,
-                  child: Container(
-                    width: 9,
-                    height: 9,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFFF4D4F),
-                      shape: BoxShape.circle,
-                      border: Border.all(color: ac.surface, width: 1.5),
+    final button = Container(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        boxShadow: ac.softShadow(ac.isDark),
+      ),
+      child: Material(
+        color: ac.isDark ? ac.surface : const Color(0xFFFAFBFD),
+        shape: CircleBorder(
+          side: BorderSide(
+            color: ac.isDark
+                ? ac.border
+                : Colors.white.withValues(alpha: 0.95),
+            width: 1.2,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: onTap,
+          child: SizedBox(
+            width: 42,
+            height: 42,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Icon(icon, size: 21, color: ac.textPrimary),
+                if (badge)
+                  Positioned(
+                    top: 10,
+                    right: 11,
+                    child: Container(
+                      width: 9,
+                      height: 9,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFF4D4F),
+                        shape: BoxShape.circle,
+                        border: Border.all(color: ac.surface, width: 1.5),
+                      ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -473,29 +486,16 @@ class StudioCard extends StatelessWidget {
         boxShadow: ac.softShadow(ac.isDark),
       ),
       child: Material(
-        color: ac.surface,
+        color: Colors.transparent,
         borderRadius: BorderRadius.circular(radius),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
           child: Ink(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(radius),
-              border: Border.all(
-                color: tint == null
-                    ? ac.border
-                    : tint.withValues(alpha: ac.isDark ? 0.30 : 0.18),
-              ),
-              gradient: tint == null
-                  ? null
-                  : LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        tint.withValues(alpha: ac.isDark ? 0.16 : 0.10),
-                        tint.withValues(alpha: ac.isDark ? 0.05 : 0.02),
-                      ],
-                    ),
+            decoration: ac.sculptedSurface(
+              radius: radius,
+              tint: tint,
+              elevated: false,
             ),
             child: Padding(padding: padding, child: child),
           ),
@@ -537,9 +537,14 @@ class StudioHeroBanner extends StatelessWidget {
           end: Alignment.bottomRight,
           colors: ac.isDark
               ? const [Color(0xFF1A2750), Color(0xFF131E42)]
-              : const [Color(0xFFEAF1FE), Color(0xFFF7F5FF)],
+              : const [Color(0xFFFFFFFF), Color(0xFFEEF4FF)],
         ),
-        border: Border.all(color: ac.border),
+        border: Border.all(
+          color: ac.isDark
+              ? ac.border
+              : Colors.white.withValues(alpha: 0.92),
+          width: 1.2,
+        ),
         boxShadow: ac.softShadow(ac.isDark),
       ),
       clipBehavior: Clip.antiAlias,
@@ -589,35 +594,45 @@ class StudioHeroBanner extends StatelessWidget {
                     ),
                   ),
                   if (ctaLabel != null && onCta != null)
-                    Material(
-                      color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(99),
-                      child: InkWell(
-                        onTap: onCta,
+                    Container(
+                      decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(99),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 7,
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                ctaLabel!,
-                                style: const TextStyle(
-                                  fontSize: 12.5,
-                                  fontWeight: FontWeight.w700,
+                        gradient: AppColors.primaryButtonGradient,
+                        boxShadow: AppColors.glowShadow(
+                          AppColors.primary,
+                          isDark: ac.isDark,
+                        ),
+                      ),
+                      child: Material(
+                        color: Colors.transparent,
+                        borderRadius: BorderRadius.circular(99),
+                        child: InkWell(
+                          onTap: onCta,
+                          borderRadius: BorderRadius.circular(99),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 7,
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  ctaLabel!,
+                                  style: const TextStyle(
+                                    fontSize: 12.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                                const SizedBox(width: 4),
+                                const Icon(
+                                  Icons.arrow_forward_rounded,
+                                  size: 15,
                                   color: Colors.white,
                                 ),
-                              ),
-                              const SizedBox(width: 4),
-                              const Icon(
-                                Icons.arrow_forward_rounded,
-                                size: 15,
-                                color: Colors.white,
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ),

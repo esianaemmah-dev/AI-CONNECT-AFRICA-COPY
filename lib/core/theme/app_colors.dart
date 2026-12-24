@@ -38,15 +38,15 @@ class AppColors {
   Color get card => surface;
 
   static const AppColors light = AppColors._(
-    bgTop: Color(0xFFF5F8FE),
-    bgBottom: Color(0xFFF5F8FE),
-    pageGradientMid: Color(0xFFF5F8FE),
-    surface: Color(0xFFFFFFFF),
-    textPrimary: Color(0xFF0B1B4D),
-    textSecondary: Color(0xFF46557A),
-    textHint: Color(0xFF8290AE),
-    border: Color(0xFFE2E9F7),
-    iconWell: Color(0xFFEEF3FD),
+    bgTop: Color(0xFFEEF3FC),
+    bgBottom: Color(0xFFF6F9FF),
+    pageGradientMid: Color(0xFFF2F6FE),
+    surface: Color(0xFFF9FBFF),
+    textPrimary: Color(0xFF0B132B),
+    textSecondary: Color(0xFF4D5C7D),
+    textHint: Color(0xFF8392B0),
+    border: Color(0xFFE0E8F6),
+    iconWell: Color(0xFFEBF1FC),
     isDark: false,
   );
 
@@ -67,15 +67,25 @@ class AppColors {
       Theme.of(context).brightness == Brightness.dark ? darkTheme : light;
 
   static Color pageBackground(BuildContext context) =>
-      of(context).isDark ? darkTheme.bgBottom : Colors.white;
+      of(context).isDark ? darkTheme.bgBottom : light.bgBottom;
 
-  /// White-first shell canvas; HomeAtmosphereBackground adds bottom glow.
+  /// Soft-lit ice-slate shell canvas; HomeAtmosphereBackground adds glow.
   static BoxDecoration pageDecoration(BuildContext context) {
     final c = of(context);
     if (c.isDark) {
       return BoxDecoration(color: c.bgBottom);
     }
-    return const BoxDecoration(color: Colors.white);
+    return const BoxDecoration(
+      gradient: LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [
+          Color(0xFFEEF3FC),
+          Color(0xFFF5F8FF),
+          Color(0xFFEFF4FD),
+        ],
+      ),
+    );
   }
 
   // Brand — sampled from the logo (assets/branding/ai-connect-africa-logo.png),
@@ -209,23 +219,88 @@ class AppColors {
   static Color userBubbleBorder(BuildContext context) =>
       of(context).isDark ? const Color(0xFF2C3B70) : const Color(0xFFD9E4FB);
 
+  /// Dual-direction soft-3D shadow: crisp white top-left rim highlight paired
+  /// with a cool blue-grey ambient drop shadow.
   List<BoxShadow> softShadow(bool isDark) => isDark
-      ? const []
+      ? const [
+          BoxShadow(
+            color: Color(0x40040816),
+            blurRadius: 18,
+            offset: Offset(0, 8),
+          ),
+        ]
       : const [
           BoxShadow(
-            color: glassShadow,
-            blurRadius: 16,
-            offset: Offset(0, 6),
+            color: Color(0xEBFFFFFF),
+            blurRadius: 12,
+            offset: Offset(-4, -4),
+          ),
+          BoxShadow(
+            color: Color(0x1E1B3570),
+            blurRadius: 20,
+            offset: Offset(4, 9),
           ),
         ];
 
+  /// Subtle colored glow under primary gradient buttons and active chips.
+  static List<BoxShadow> glowShadow(Color color, {bool isDark = false}) => [
+        BoxShadow(
+          color: color.withValues(alpha: isDark ? 0.42 : 0.32),
+          blurRadius: 18,
+          offset: const Offset(0, 8),
+        ),
+      ];
+
+  /// Sculpted soft-3D surface decoration for cards, pills, and icon wells.
+  BoxDecoration sculptedSurface({
+    double radius = 20,
+    Color? tint,
+    bool elevated = true,
+  }) {
+    final t = tint;
+    return BoxDecoration(
+      borderRadius: BorderRadius.circular(radius),
+      gradient: t != null
+          ? LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Color.lerp(surface, t, isDark ? 0.18 : 0.08)!,
+                Color.lerp(surface, t, isDark ? 0.06 : 0.02)!,
+              ],
+            )
+          : LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: isDark
+                  ? const [Color(0xFF17244E), Color(0xFF111B3C)]
+                  : const [Color(0xFFFFFFFF), Color(0xFFF3F7FF)],
+            ),
+      border: Border.all(
+        color: t != null
+            ? t.withValues(alpha: isDark ? 0.32 : 0.22)
+            : (isDark
+                ? Colors.white.withValues(alpha: 0.10)
+                : Colors.white.withValues(alpha: 0.92)),
+        width: 1.2,
+      ),
+      boxShadow: elevated ? softShadow(isDark) : null,
+    );
+  }
+
   List<BoxShadow> navShadow(bool isDark) => isDark
-      ? const []
+      ? const [
+          BoxShadow(
+            color: Color(0x4D040816),
+            blurRadius: 24,
+            offset: Offset(0, -4),
+          ),
+        ]
       : const [
           BoxShadow(
-            color: Color(0x1A0B1B4D),
+            color: Color(0x161B3570),
             blurRadius: 24,
-            offset: Offset(0, 8),
+            offset: Offset(0, -4),
           ),
         ];
 }

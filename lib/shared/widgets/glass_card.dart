@@ -21,30 +21,33 @@ class GlassCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final ac = AppColors.of(context);
+    final isDark = ac.isDark;
 
     final decoration = BoxDecoration(
-      gradient: gradient ?? LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: isDark
-            ? [
-                AppColors.darkTheme.surface.withValues(alpha: 0.8),
-                AppColors.darkTheme.surface.withValues(alpha: 0.6),
-              ]
-            : [
-                Colors.white.withValues(alpha: 0.9),
-                Colors.white.withValues(alpha: 0.7),
-              ],
-      ),
+      gradient: gradient ??
+          LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: isDark
+                ? [
+                    AppColors.darkTheme.surface.withValues(alpha: 0.92),
+                    AppColors.darkTheme.surface.withValues(alpha: 0.78),
+                  ]
+                : const [
+                    Color(0xFFFFFFFF),
+                    Color(0xFFF3F7FF),
+                  ],
+          ),
       borderRadius: BorderRadius.circular(borderRadius),
       border: Border.all(
         color: borderColor ??
             (isDark
-                ? AppColors.darkTheme.border.withValues(alpha: 0.3)
-                : AppColors.light.border.withValues(alpha: 0.6)),
-        width: 1,
+                ? Colors.white.withValues(alpha: 0.10)
+                : Colors.white.withValues(alpha: 0.92)),
+        width: 1.2,
       ),
+      boxShadow: ac.softShadow(isDark),
     );
 
     final container = Container(
@@ -82,20 +85,11 @@ class GradientGlassCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final decoration = BoxDecoration(
-      gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [
-          color.withValues(alpha: 0.15),
-          color.withValues(alpha: 0.05),
-        ],
-      ),
-      borderRadius: BorderRadius.circular(borderRadius),
-      border: Border.all(
-        color: color.withValues(alpha: 0.2),
-        width: 1,
-      ),
+    final ac = AppColors.of(context);
+    final decoration = ac.sculptedSurface(
+      radius: borderRadius,
+      tint: color,
+      elevated: true,
     );
 
     final container = Container(

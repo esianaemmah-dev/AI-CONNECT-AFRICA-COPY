@@ -204,12 +204,24 @@ class _FrostedBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ac = AppColors.of(context);
     final bottom = MediaQuery.paddingOf(context).bottom;
 
-    // Solid white bar — no top border / harsh edge line.
-    return Material(
-      color: Colors.white,
-      elevation: 0,
+    return Container(
+      decoration: BoxDecoration(
+        color: ac.isDark
+            ? ac.surface.withValues(alpha: 0.96)
+            : const Color(0xFFFAFBFD),
+        border: Border(
+          top: BorderSide(
+            color: ac.isDark
+                ? ac.border
+                : Colors.white.withValues(alpha: 0.95),
+            width: 1.2,
+          ),
+        ),
+        boxShadow: ac.navShadow(ac.isDark),
+      ),
       child: SizedBox(
         height: AppShell.kNavBarHeight + bottom,
         child: Padding(
@@ -358,7 +370,7 @@ class _SideNav extends ConsumerWidget {
       duration: const Duration(milliseconds: 200),
       curve: Curves.easeOutCubic,
       width: width,
-      color: Colors.white,
+      color: ac.isDark ? ac.surface : const Color(0xFFFAFBFD),
       child: Column(
         children: [
           const SizedBox(height: 16),

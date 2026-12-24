@@ -139,7 +139,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final ac = AppColors.of(context);
+    final isDark = ac.isDark;
     return AppLocale(
       languageCode: _language,
       child: Scaffold(
@@ -155,88 +156,178 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     AppColors.darkTheme.bgBottom,
                   ]
                 : const [
-                    Color(0xFFF9FAFF),
-                    Color(0xFFFFFFFF),
-                    Color(0xFFF5F8FE),
+                    Color(0xFFEDF2FC),
+                    Color(0xFFF6F9FF),
+                    Color(0xFFEBF1FD),
                   ],
           ),
         ),
-        child: SafeArea(
-          child: Column(
-            children: [
-              if (_pageCount > 1)
-                SizedBox(
-                  height: 56,
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          for (var i = 0; i < _pageCount; i++) ...[
-                            if (i > 0) const SizedBox(width: 6),
-                            AnimatedContainer(
-                              duration: const Duration(milliseconds: 300),
-                              width: i == _page ? 24 : 8,
-                              height: 8,
-                              decoration: BoxDecoration(
-                                color: i <= _page
-                                    ? AppColors.primary
-                                    : AppColors.primary.withValues(alpha: 0.2),
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                      if (_page > 0)
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: IconButton(
-                            icon: const Icon(Icons.arrow_back),
-                            onPressed: _back,
-                          ),
-                        ),
-                    ],
-                  ),
-                )
-              else
-                const SizedBox(height: 16),
-              Expanded(
-                child: PageView(
-                  controller: _pageController,
-                  physics: const NeverScrollableScrollPhysics(),
-                  onPageChanged: (i) => setState(() => _page = i),
-                  children: [
-                    _NamePage(
-                      controller: _nameController,
-                      language: _language,
-                      onLanguageChanged: (code) => setState(() => _language = code),
-                    ),
+        child: Stack(
+          children: [
+            if (!isDark) ...[
+              Positioned(
+                top: -60,
+                left: -50,
+                child: _AmbientOrb(
+                  size: 190,
+                  colors: [
+                    Colors.white.withValues(alpha: 0.9),
+                    AppColors.primary.withValues(alpha: 0.14),
                   ],
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: _saving ? null : _next,
-                    child: _saving
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Colors.white,
-                            ),
-                          )
-                        : Text(_page < _pageCount - 1 ? tr(context, 'Next') : tr(context, 'Start learning')),
-                  ),
+              Positioned(
+                top: 120,
+                right: -45,
+                child: _AmbientOrb(
+                  size: 130,
+                  colors: [
+                    Colors.white.withValues(alpha: 0.85),
+                    AppColors.brandCyan.withValues(alpha: 0.16),
+                  ],
+                ),
+              ),
+              Positioned(
+                bottom: -70,
+                right: -40,
+                child: _AmbientOrb(
+                  size: 210,
+                  colors: [
+                    Colors.white.withValues(alpha: 0.88),
+                    AppColors.brandViolet.withValues(alpha: 0.12),
+                  ],
                 ),
               ),
             ],
-          ),
+            SafeArea(
+              child: Column(
+                children: [
+                  if (_pageCount > 1)
+                    SizedBox(
+                      height: 56,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              for (var i = 0; i < _pageCount; i++) ...[
+                                if (i > 0) const SizedBox(width: 6),
+                                AnimatedContainer(
+                                  duration: const Duration(milliseconds: 300),
+                                  width: i == _page ? 24 : 8,
+                                  height: 8,
+                                  decoration: BoxDecoration(
+                                    color: i <= _page
+                                        ? AppColors.primary
+                                        : AppColors.primary.withValues(alpha: 0.2),
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                          if (_page > 0)
+                            Align(
+                              alignment: Alignment.centerLeft,
+                              child: IconButton(
+                                icon: const Icon(Icons.arrow_back),
+                                onPressed: _back,
+                              ),
+                            ),
+                        ],
+                      ),
+                    )
+                  else
+                    const SizedBox(height: 16),
+                  Expanded(
+                    child: PageView(
+                      controller: _pageController,
+                      physics: const NeverScrollableScrollPhysics(),
+                      onPageChanged: (i) => setState(() => _page = i),
+                      children: [
+                        _NamePage(
+                          controller: _nameController,
+                          language: _language,
+                          onLanguageChanged: (code) => setState(() => _language = code),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(28, 0, 28, 32),
+                    child: Container(
+                      width: double.infinity,
+                      height: 54,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(99),
+                        gradient: AppColors.primaryButtonGradient,
+                        boxShadow: AppColors.glowShadow(
+                          AppColors.primary,
+                          isDark: isDark,
+                        ),
+                      ),
+                      child: Material(
+                        color: Colors.transparent,
+                        borderRadius: BorderRadius.circular(99),
+                        child: InkWell(
+                          onTap: _saving ? null : _next,
+                          borderRadius: BorderRadius.circular(99),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: Center(
+                              child: _saving
+                                  ? const SizedBox(
+                                      width: 22,
+                                      height: 22,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2.2,
+                                        color: Colors.white,
+                                      ),
+                                    )
+                                  : Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        const SizedBox(width: 28),
+                                        Expanded(
+                                          child: Text(
+                                            _page < _pageCount - 1
+                                                ? tr(context, 'Next')
+                                                : tr(context, 'Start learning'),
+                                            textAlign: TextAlign.center,
+                                            style: const TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w700,
+                                              letterSpacing: 0.2,
+                                            ),
+                                          ),
+                                        ),
+                                        Container(
+                                          width: 30,
+                                          height: 30,
+                                          decoration: BoxDecoration(
+                                            color: Colors.white.withValues(alpha: 0.22),
+                                            shape: BoxShape.circle,
+                                          ),
+                                          child: const Icon(
+                                            Icons.arrow_forward_rounded,
+                                            color: Colors.white,
+                                            size: 17,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
       ),
@@ -258,20 +349,25 @@ class _NamePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ac = AppColors.of(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 32),
+      padding: const EdgeInsets.symmetric(horizontal: 28),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(height: 12),
-          Image.asset(
-            'assets/branding/ai-connect-africa-logo.png',
-            width: 64,
-            height: 64,
-            fit: BoxFit.contain,
-            semanticLabel: 'Logo',
+          const SizedBox(height: 14),
+          Container(
+            width: 82,
+            height: 82,
+            padding: const EdgeInsets.all(14),
+            decoration: ac.sculptedSurface(radius: 26),
+            child: Image.asset(
+              'assets/branding/ai-connect-africa-logo.png',
+              fit: BoxFit.contain,
+              semanticLabel: 'Logo',
+            ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 22),
           Text(
             tr(context, 'Welcome to AI Connect Africa'),
             style: Theme.of(context).textTheme.headlineLarge,
@@ -281,19 +377,25 @@ class _NamePage extends StatelessWidget {
             tr(context, 'Your personal offline AI tutor. Everything stays on this device — no internet ever.'),
             style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color, height: 1.5),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 26),
           Text(
             tr(context, "What's your name?"),
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: 10),
-          TextField(
-            controller: controller,
-            autofocus: true,
-            textCapitalization: TextCapitalization.words,
-            decoration: InputDecoration(
-              hintText: tr(context, 'Enter your name'),
-              prefixIcon: const Icon(Icons.person_outline),
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              boxShadow: ac.softShadow(ac.isDark),
+            ),
+            child: TextField(
+              controller: controller,
+              autofocus: true,
+              textCapitalization: TextCapitalization.words,
+              decoration: InputDecoration(
+                hintText: tr(context, 'Enter your name'),
+                prefixIcon: const Icon(Icons.person_outline),
+              ),
             ),
           ),
           const SizedBox(height: 24),
@@ -302,20 +404,62 @@ class _NamePage extends StatelessWidget {
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: 10),
-          DropdownButtonFormField<String>(
-            initialValue: coercePickableLanguage(language),
-            decoration: const InputDecoration(
-              prefixIcon: Icon(Icons.language),
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              boxShadow: ac.softShadow(ac.isDark),
             ),
-            items: [
-              for (final lang in pickableLanguages)
-                DropdownMenuItem(value: lang.code, child: Text(lang.name)),
-            ],
-            onChanged: (code) {
-              if (code != null) onLanguageChanged(code);
-            },
+            child: DropdownButtonFormField<String>(
+              initialValue: coercePickableLanguage(language),
+              decoration: const InputDecoration(
+                prefixIcon: Icon(Icons.language),
+              ),
+              items: [
+                for (final lang in pickableLanguages)
+                  DropdownMenuItem(value: lang.code, child: Text(lang.name)),
+              ],
+              onChanged: (code) {
+                if (code != null) onLanguageChanged(code);
+              },
+            ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _AmbientOrb extends StatelessWidget {
+  const _AmbientOrb({required this.size, required this.colors});
+
+  final double size;
+  final List<Color> colors;
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: colors,
+          ),
+          border: Border.all(
+            color: Colors.white.withValues(alpha: 0.75),
+            width: 1.5,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFF1B3570).withValues(alpha: 0.08),
+              blurRadius: 28,
+              offset: const Offset(6, 12),
+            ),
+          ],
+        ),
       ),
     );
   }

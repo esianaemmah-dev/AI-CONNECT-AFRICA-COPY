@@ -111,10 +111,10 @@ class AppTheme {
       cardTheme: CardThemeData(
         color: AppColors.light.surface,
         elevation: 0,
-        shadowColor: AppColors.glassShadow,
+        shadowColor: const Color(0x1E1B3570),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: BorderSide(color: AppColors.light.border),
+          borderRadius: BorderRadius.circular(22),
+          side: const BorderSide(color: Color(0xFFE4ECF9), width: 1.2),
         ),
         clipBehavior: Clip.antiAlias,
       ),
@@ -123,49 +123,67 @@ class AppTheme {
           backgroundColor: AppColors.accent,
           foregroundColor: Colors.white,
           elevation: 0,
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          textStyle: TextStyle(
+          shadowColor: AppColors.accentGlow,
+          padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 15),
+          shape: const StadiumBorder(),
+          textStyle: const TextStyle(
             fontFamily: _bodyFont,
-            fontSize: 14,
+            fontSize: 15,
             fontWeight: FontWeight.w600,
+            letterSpacing: 0.1,
+          ),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: AppColors.accent,
+          foregroundColor: Colors.white,
+          elevation: 0,
+          padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 15),
+          shape: const StadiumBorder(),
+          textStyle: const TextStyle(
+            fontFamily: _bodyFont,
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 0.1,
           ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.light.textPrimary,
-          side: BorderSide(color: AppColors.light.border),
+          backgroundColor: Colors.white.withValues(alpha: 0.72),
+          side: const BorderSide(color: Color(0xFFE0E8F6), width: 1.2),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          textStyle: TextStyle(
+          shape: const StadiumBorder(),
+          textStyle: const TextStyle(
             fontFamily: _bodyFont,
             fontSize: 14,
-            fontWeight: FontWeight.w500,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.light.surface,
+        fillColor: const Color(0xFFF6F9FF),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: AppColors.light.border),
+          borderRadius: BorderRadius.circular(20),
+          borderSide: const BorderSide(color: Color(0xFFE2EBF8), width: 1.2),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: AppColors.light.border),
+          borderRadius: BorderRadius.circular(20),
+          borderSide: const BorderSide(color: Color(0xFFE2EBF8), width: 1.2),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: AppColors.accent, width: 2),
+          borderRadius: BorderRadius.circular(20),
+          borderSide: const BorderSide(color: AppColors.accent, width: 1.8),
         ),
         hintStyle: TextStyle(
           fontFamily: _bodyFont,
           color: AppColors.light.textHint,
           fontSize: 15,
         ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: AppColors.light.surface,
@@ -324,8 +342,8 @@ class AppTheme {
         elevation: 0,
         shadowColor: Colors.black.withValues(alpha: 0.4),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: BorderSide(color: dt.border),
+          borderRadius: BorderRadius.circular(22),
+          side: BorderSide(color: dt.border, width: 1.2),
         ),
         clipBehavior: Clip.antiAlias,
       ),
@@ -334,8 +352,37 @@ class AppTheme {
           backgroundColor: AppColors.accent,
           foregroundColor: Colors.white,
           elevation: 0,
+          padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 15),
+          shape: const StadiumBorder(),
+          textStyle: const TextStyle(
+            fontFamily: _bodyFont,
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 0.1,
+          ),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: AppColors.accent,
+          foregroundColor: Colors.white,
+          elevation: 0,
+          padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 15),
+          shape: const StadiumBorder(),
+          textStyle: const TextStyle(
+            fontFamily: _bodyFont,
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 0.1,
+          ),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: dt.textPrimary,
+          side: BorderSide(color: dt.border, width: 1.2),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: const StadiumBorder(),
           textStyle: const TextStyle(
             fontFamily: _bodyFont,
             fontSize: 14,
@@ -343,36 +390,23 @@ class AppTheme {
           ),
         ),
       ),
-      outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(
-          foregroundColor: dt.textPrimary,
-          side: BorderSide(color: dt.border),
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          textStyle: const TextStyle(
-            fontFamily: _bodyFont,
-            fontSize: 14,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: dt.iconWell.withValues(alpha: 0.88),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: dt.border),
+          borderRadius: BorderRadius.circular(20),
+          borderSide: BorderSide(color: dt.border, width: 1.2),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: dt.border),
+          borderRadius: BorderRadius.circular(20),
+          borderSide: BorderSide(color: dt.border, width: 1.2),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: AppColors.accent, width: 2),
+          borderRadius: BorderRadius.circular(20),
+          borderSide: const BorderSide(color: AppColors.accent, width: 1.8),
         ),
         hintStyle: TextStyle(fontFamily: _bodyFont, color: dt.textHint, fontSize: 15),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: dt.surface,
