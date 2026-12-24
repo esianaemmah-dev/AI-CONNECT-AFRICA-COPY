@@ -176,9 +176,7 @@ jobs:
           cache: true
 
       - name: Enable Windows desktop
-        run: |
-          flutter config --enable-windows-desktop
-          flutter config --enable-native-assets
+        run: flutter config --enable-windows-desktop
 
       - name: Get dependencies
         run: flutter pub get
