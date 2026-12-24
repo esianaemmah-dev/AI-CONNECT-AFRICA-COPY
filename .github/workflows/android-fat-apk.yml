@@ -32,6 +32,7 @@ env:
   BRAIN_LITERT_FILE: qwen2.5-coder-1.5b-instruct_int4.litertlm
   BRAIN_LITERT_SHA: 273ecc7771ba2dd5fe1bb6d4d4726ad0353102f04ad094082ccf59bca9f21213
   TRANSLATE_LITERT_FILE: afrislm-0.8b_int8.litertlm
+  TRANSLATE_LITERT_SHA: 76af4b5e5d65cac929f24b8618dc141e9f348698b81f019bde60b05b2a720d98
   RELEASE_TAG: android-test
 
 jobs:
@@ -75,8 +76,7 @@ jobs:
           fetch "$BRAIN_LITERT_FILE"
           fetch "$TRANSLATE_LITERT_FILE"
           echo "$BRAIN_LITERT_SHA  $dest/$BRAIN_LITERT_FILE" | sha256sum -c -
-          # The translator's hash is published next to it by the conversion job.
-          curl -fL "$LITERT_RELEASE/$TRANSLATE_LITERT_FILE.sha256" | sed "s#  .*#  $dest/$TRANSLATE_LITERT_FILE#" | sha256sum -c -
+          echo "$TRANSLATE_LITERT_SHA  $dest/$TRANSLATE_LITERT_FILE" | sha256sum -c -
           ls -lh "$dest"
 
       - name: Get dependencies
@@ -129,7 +129,9 @@ jobs:
           cache: true
 
       - name: Enable Windows desktop
-        run: flutter config --enable-windows-desktop
+        run: |
+          flutter config --enable-windows-desktop
+          flutter config --enable-native-assets
 
       - name: Get dependencies
         run: flutter pub get
