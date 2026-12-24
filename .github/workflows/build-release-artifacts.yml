@@ -181,6 +181,10 @@ jobs:
       - name: Get dependencies
         run: flutter pub get
 
+      - name: Ensure llm_llamacpp prebuilt natives
+        shell: pwsh
+        run: ./tools/ensure_llm_llamacpp_prebuilt.ps1
+
       # ggml.dll carries a load-time import on ggml-vulkan.dll -> vulkan-1.dll,
       # which only ever arrives with GPU drivers. Without it llama.dll cannot
       # load at all (error 126), llm_llamacpp's helper isolate dies during
